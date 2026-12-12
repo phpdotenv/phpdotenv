@@ -275,6 +275,7 @@ final class ValidatorTest extends TestCase
             ['INVALID_MINUS'],
             ['INVALID_TILDA'],
             ['INVALID_EXCLAMATION'],
+            ['INVALID_WHITESPACE'],
         ];
     }
 
@@ -381,6 +382,7 @@ final class ValidatorTest extends TestCase
             ['INVALID_MINUS'],
             ['INVALID_TILDA'],
             ['INVALID_EXCLAMATION'],
+            ['INVALID_WHITESPACE'],
             ['INVALID_SPACES'],
             ['INVALID_COMMAS'],
         ];
