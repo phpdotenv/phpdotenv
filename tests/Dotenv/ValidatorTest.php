@@ -233,6 +233,8 @@ final class ValidatorTest extends TestCase
             ['VALID_YESNO_UPPERCASE_FALSE'],
             ['VALID_YESNO_MIXEDCASE_TRUE'],
             ['VALID_YESNO_MIXEDCASE_FALSE'],
+
+            ['VALID_PADDED_TRUE'],
         ];
     }
 
@@ -275,6 +277,8 @@ final class ValidatorTest extends TestCase
             ['INVALID_MINUS'],
             ['INVALID_TILDA'],
             ['INVALID_EXCLAMATION'],
+            ['INVALID_WHITESPACE'],
+            ['INVALID_TAB'],
         ];
     }
 
