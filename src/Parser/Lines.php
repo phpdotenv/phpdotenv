@@ -74,9 +74,17 @@ final class Lines
      */
     private static function looksLikeMultilineStart(string $line)
     {
-        $pos = \strpos($line, '="');
+        $pos = \strpos($line, '=');
 
         if ($pos === false) {
+            return false;
+        }
+
+        // Match the first assignment and skip the whitespace trimmed by EntryParser.
+        $start = $pos + 1;
+        $start += \strspn($line, " \n\r\t\0\x0B", $start);
+
+        if (!isset($line[$start]) || $line[$start] !== '"') {
             return false;
         }
 

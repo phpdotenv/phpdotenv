@@ -443,6 +443,20 @@ final class DotenvTest extends TestCase
         );
     }
 
+    public function testDotenvParseMultilineWithWhitespaceAfterEquals()
+    {
+        $output = Dotenv::parse("A = \"first\nsecond\"\nB=\t\"third\nfourth\"\nC=keep");
+
+        self::assertSame(['A' => "first\nsecond", 'B' => "third\nfourth", 'C' => 'keep'], $output);
+    }
+
+    public function testDotenvParseEqualsInsideSingleQuotedValue()
+    {
+        $output = Dotenv::parse("A='key=\"'\nB=keep");
+
+        self::assertSame(['A' => 'key="', 'B' => 'keep'], $output);
+    }
+
     public function testDotenvParseMultilineContainingHash()
     {
         self::assertSame(
